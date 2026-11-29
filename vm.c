@@ -1338,6 +1338,7 @@ static void compileStmt(Compiler *c, StmtNode *node)
 			int savedreg = c->nreg;
 			int saveditreg = c->itreg;
 			int varreg = -1;
+			int saveddepth = c->scopedepth;
 			int start, guardjmp = -1;
 			unsigned int n;
 
@@ -1360,6 +1361,11 @@ static void compileStmt(Compiler *c, StmtNode *node)
 				}
 				else {
 					int t = allocReg(c, 1);
+					/* The variable lives in a scope of the loop's own,
+					 * as in the interpreter, so it is gone when the
+					 * loop ends and the loop can run again. */
+					emit(c, OPC_PUSHSC, 0, 0, 0);
+					c->scopedepth++;
 					emit(c, OPC_LOADI, t, 0, 0);
 					emit(c, OPC_DECLVAR, t,
 							addConst(c, NULL, s->var->iname, s->var), 0);
@@ -1412,7 +1418,8 @@ static void compileStmt(Compiler *c, StmtNode *node)
 			patch(c, guardjmp);
 			for (n = 0; n < c->numbreaks; n++) patch(c, c->breaks[n]);
 			/* A break jumps straight here, past any block's own pop. */
-			emit(c, OPC_POPSC, c->scopedepth, 0, 0);
+			emit(c, OPC_POPSC, saveddepth, 0, 0);
+			c->scopedepth = saveddepth;
 
 			free(c->breaks);
 			c->breaks = savedbreaks;
