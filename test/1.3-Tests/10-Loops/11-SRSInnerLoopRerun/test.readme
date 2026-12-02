@@ -1,0 +1,2 @@
+This test makes sure an inner loop that declares variables can run more than once in a script that uses SRS.
+The loop variable is not register-allocated, so each pass needs a fresh scope.
