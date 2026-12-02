@@ -212,8 +212,8 @@ HAI 1.4
   CAN HAS STRING?
 
   I HAS A word ITZ "LOLCODE"
-  VISIBLE STRING'Z LEN word        BTW 7
-  VISIBLE STRING'Z AT word AN 0    BTW L
+  VISIBLE I IZ STRING'Z LEN YR word MKAY        BTW 7
+  VISIBLE I IZ STRING'Z AT YR word AN YR 0 MKAY BTW L
 KTHXBYE
 ```
 
@@ -235,7 +235,7 @@ HAI 1.4
   CAN HAS STDLIB?
 
   STDLIB'Z MIX 42
-  VISIBLE STDLIB'Z BLOW 100    BTW random number 0-99
+  VISIBLE I IZ STDLIB'Z BLOW YR 100 MKAY   BTW random number 0-99
 KTHXBYE
 ```
 
@@ -279,27 +279,27 @@ HAI 1.4
   CAN HAS STDLIB?
 
   BTW seed RNG
-  STDLIB'Z MIX 1337
+  I IZ STDLIB'Z MIX YR 1337 MKAY
 
   BTW create a small model
-  I HAS A mdl ITZ BRAINZ'Z KREEAYT "layers=2,heads=2,hidden=64,ff=256,ctx=32"
+  I HAS A mdl ITZ I IZ BRAINZ'Z KREEAYT YR "layers=2,heads=2,hidden=64,ff=256,ctx=32" MKAY
 
   BTW training loop
   I HAS A step ITZ 0
   IM IN YR loop UPPIN YR step TIL BOTH SAEM step AN 500
-    I HAS A loss ITZ BRAINZ'Z STUDEE mdl AN "HAI WORLD KTHXBYE" AN 0.001
+    I HAS A loss ITZ I IZ BRAINZ'Z STUDEE YR mdl AN YR "HAI WORLD KTHXBYE" AN YR 0.001 MKAY
     BOTH SAEM MOD OF step AN 100 AN 0, O RLY?
       YA RLY, VISIBLE "step " AN step AN " loss " AN loss
     OIC
   IM OUTTA YR loop
 
   BTW generate
-  I HAS A out ITZ BRAINZ'Z SPEEK mdl AN "HAI" AN 20 AN 0.8
+  I HAS A out ITZ I IZ BRAINZ'Z SPEEK YR mdl AN YR "HAI" AN YR 20 AN YR 0.8 MKAY
   VISIBLE out
 
   BTW save and cleanup
-  BRAINZ'Z SAVE mdl AN "model.brainz"
-  BRAINZ'Z KTHXBAI mdl
+  I IZ BRAINZ'Z SAVE YR mdl AN YR "model.brainz" MKAY
+  I IZ BRAINZ'Z KTHXBAI YR mdl MKAY
 KTHXBYE
 ```
 

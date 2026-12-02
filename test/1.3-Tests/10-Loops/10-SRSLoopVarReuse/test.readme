@@ -1,0 +1,2 @@
+This test makes sure two loops in a script that uses SRS can reuse the same loop variable name.
+The loop variable is not register-allocated, so each loop needs its own scope.
